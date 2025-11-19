@@ -2,6 +2,7 @@
 import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
+import Link from "next/link";
 
 interface PokemonData {
   name: string;
@@ -10,7 +11,7 @@ interface PokemonData {
 }
 
 async function fetchPokemon() {
-  const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=20");
+  const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=12");
   const list: { results: { name: string; url: string }[] } = await res.json();
 
   const detailed = await Promise.all(
@@ -57,39 +58,41 @@ export default function App() {
         "
       >
         {filtered?.map((p) => (
-          <div
-            key={p.name}
-            className="
-              p-4 rounded-xl text-center 
-              bg-linear-to-br from-red-500 to-green-500 
-              shadow-xl transition-transform duration-200
-              hover:scale-105
-            "
-          >
-            <h3 className="text-white font-bold text-xl">
-              {p.name.toUpperCase()}
-            </h3>
-
-            <Image
-              src={p.sprites.front_default}
-              alt={p.name}
-              width={100}
-              height={100}
-              unoptimized
+          <Link key={p.name} href={`/pokemon/${p.name}`}>
+            <div
               className="
-                mx-auto drop-shadow-md 
-                transition-transform duration-300
-                hover:scale-125
+                p-4 rounded-xl text-center 
+                
+                bg-linear-to-r from-[#ef4444] to-[#22c55e] 
+                shadow-xl transition-transform duration-200
+                hover:scale-105 cursor-pointer
               "
-            />
-            <ul className="list-none p-0 text-white mt-3">
-              {p.stats.map((s) => (
-                <li key={s.stat.name}>
-                  {s.stat.name}: {s.base_stat}
-                </li>
-              ))}
-            </ul>
-          </div>
+            >
+              <h3 className="text-white font-bold text-xl">
+                {p.name.toUpperCase()}
+              </h3>
+
+              <Image
+                src={p.sprites.front_default}
+                alt={p.name}
+                width={100}
+                height={100}
+                unoptimized
+                className="
+                  mx-auto drop-shadow-md 
+                  transition-transform duration-300
+                  hover:scale-125
+                "
+              />
+              <ul className="list-none p-0 text-white mt-3">
+                {p.stats.map((s) => (
+                  <li key={s.stat.name}>
+                    {s.stat.name}: {s.base_stat}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Link>
         ))}
       </div>
     </div>
